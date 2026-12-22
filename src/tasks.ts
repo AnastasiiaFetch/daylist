@@ -20,3 +20,7 @@ export const filterTasks = (tasks: readonly Task[], filter: Filter) => {
 
   return tasks.filter((task) => task.completed === (filter === 'completed'));
 };
+
+// Show the nearest deadline first and put undated tasks last.
+export const sortByDueDate = (tasks: readonly Task[]) =>
+  tasks.toSorted((a, b) => a.due.localeCompare(b.due));

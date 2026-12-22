@@ -1,5 +1,6 @@
 import { readTasks, saveTasks } from './storage.ts';
 import {
+  sortByDueDate,
   clearCompleted,
   filterTasks,
   toggleTask,
@@ -55,7 +56,7 @@ const createRow = (task: Task, index: number) => {
 };
 
 const render = () => {
-  const visible = filterTasks(tasks, filter);
+  const visible = sortByDueDate(filterTasks(tasks, filter));
   const completed = tasks.filter((task) => task.completed).length;
 
   list.replaceChildren(...visible.map(createRow));
