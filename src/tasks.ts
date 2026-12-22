@@ -20,3 +20,7 @@ export const filterTasks = (tasks: readonly Task[], filter: Filter) => {
 
   return tasks.filter((task) => task.completed === (filter === 'completed'));
 };
+
+// Match task titles regardless of capitalization.
+export const searchTasks = (tasks: readonly Task[], query: string) =>
+  tasks.filter((task) => task.title.toLowerCase().includes(query));

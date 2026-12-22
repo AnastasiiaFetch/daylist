@@ -1,5 +1,6 @@
 import { readTasks, saveTasks } from './storage.ts';
 import {
+  searchTasks,
   clearCompleted,
   filterTasks,
   toggleTask,
@@ -7,6 +8,7 @@ import {
   type Task,
 } from './tasks.ts';
 
+const search = document.querySelector<HTMLInputElement>('#search')!;
 const form = document.querySelector<HTMLFormElement>('#new-task')!;
 const title = document.querySelector<HTMLInputElement>('#title-input')!;
 const due = document.querySelector<HTMLInputElement>('#due')!;
@@ -55,7 +57,7 @@ const createRow = (task: Task, index: number) => {
 };
 
 const render = () => {
-  const visible = filterTasks(tasks, filter);
+  const visible = searchTasks(filterTasks(tasks, filter), search.value);
   const completed = tasks.filter((task) => task.completed).length;
 
   list.replaceChildren(...visible.map(createRow));
@@ -87,6 +89,7 @@ const update = (next: Task[], focusIndex?: number) => {
   }
 };
 
+search.addEventListener('input', render);
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const text = title.value.trim();
