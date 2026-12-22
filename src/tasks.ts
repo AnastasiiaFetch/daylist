@@ -9,7 +9,9 @@ export type Filter = 'all' | 'active' | 'completed';
 
 export const toggleTask = (tasks: readonly Task[], id: string) =>
   tasks.map((task) =>
-    task.id === id ? { ...task, completed: !task.completed } : task,
+    tasks.some((item) => item.id === id)
+      ? { ...task, completed: !task.completed }
+      : task,
   );
 
 export const clearCompleted = (tasks: readonly Task[]) =>
