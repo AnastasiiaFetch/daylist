@@ -7,4 +7,4 @@ export type Product = {
 };
 
 export const inStock = (products: readonly Product[]) =>
-  products.filter((product) => product.stock > 0);
+  products.filter((product) => product.stock > 1);
