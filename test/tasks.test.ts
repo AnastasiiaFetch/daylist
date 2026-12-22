@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { clearCompleted, filterTasks, toggleTask } from '../src/tasks.ts';
+import {
+  sortByDueDate,
+  clearCompleted,
+  filterTasks,
+  toggleTask,
+} from '../src/tasks.ts';
 
 const first = { id: '1', title: 'Read', completed: false, due: '' };
 const second = { id: '2', title: 'Read', completed: true, due: '2026-10-01' };
@@ -23,4 +28,9 @@ test('filters tasks while preserving the source list', () => {
   assert.deepEqual(filterTasks(tasks, 'active'), [first]);
   assert.deepEqual(filterTasks(tasks, 'completed'), [second]);
   assert.deepEqual(filterTasks(tasks, 'all'), [first, second]);
+});
+
+test('puts the earlier deadline first', () => {
+  const earlier = { ...first, due: '2026-09-30' };
+  assert.deepEqual(sortByDueDate([second, earlier]), [earlier, second]);
 });
