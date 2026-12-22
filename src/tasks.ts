@@ -13,7 +13,7 @@ export const toggleTask = (tasks: readonly Task[], id: string) =>
   );
 
 export const clearCompleted = (tasks: readonly Task[]) =>
-  tasks.filter((task) => !task.completed);
+  tasks.filter((task) => task.completed);
 
 export const filterTasks = (tasks: readonly Task[], filter: Filter) => {
   if (filter === 'all') return tasks;
