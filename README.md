@@ -1,23 +1,26 @@
-# Lantern Catalog
+# Daylist
 
-A tiny TypeScript catalog for trying Code Review, Fix and Write Code in Pipeline Studio. All data is fictional. Prices are integer cents and stock is measured in units.
+A small to-do app built with TypeScript, HTML and CSS. Add tasks with optional due dates, filter the list, mark items as done and clear completed tasks. Daylist saves changes in your browser's local storage.
 
-## Run the tests
+## Run locally
 
-Use Node.js 24 or newer. The tests rely on the built-in test runner and require no dependencies.
+Use Node.js 24 and npm.
 
 ```sh
-npm test
+npm ci
+npm run dev
 ```
 
-## Choose an exercise
+Run `npm test` for the task logic and `npm run build` to check the TypeScript code and build the app.
+
+## Try it with Pipeline Studio
 
 | Branch | Exercise |
 | --- | --- |
 | `main` | Start a new feature from a passing baseline. |
-| `review/catalog-search` | Review the product search changes against main. |
-| `review/price-sort` | Review the price ordering changes against main. |
-| `fix/last-item` | Reproduce a stock visibility regression. |
-| `fix/cart-quantity` | Reproduce a subtotal regression. |
+| `review/task-search` | Review the search behavior across different filters. |
+| `review/due-date-sort` | Review how the list orders tasks with and without dates. |
+| `fix/toggle-task` | Reproduce a checkbox regression. |
+| `fix/clear-completed` | Reproduce a bulk removal regression. |
 
-The two fix branches each have one intentionally failing test. Keep the examples intact by proposing changes on a separate branch.
+The two fix branches each have one intentionally failing test. See the [open issues](https://github.com/AnastasiiaFetch/daylist/issues) for examples. Keep the exercises intact by proposing changes on a separate branch.
