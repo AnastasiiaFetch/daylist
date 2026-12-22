@@ -6,4 +6,4 @@ export type CartLine = {
 };
 
 export const subtotalCents = (lines: readonly CartLine[]) =>
-  lines.reduce((total, { product, quantity }) => total + product.priceCents * quantity, 0);
+  lines.reduce((total, { product }) => total + product.priceCents, 0);
